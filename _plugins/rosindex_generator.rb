@@ -738,15 +738,19 @@ class Indexer < Jekyll::Generator
     end
   end
 
-  def strip_stopwords(text)
+  def strip_stopwords(text, max_words)
     begin
-      text = text.encode('UTF-16', :undef => :replace, :invalid => :replace, :replace => "??").encode('UTF-8').split.delete_if() do |x|
+      text_words = text.encode('UTF-16', :undef => :replace, :invalid => :replace, :replace => "??").encode('UTF-8').split.delete_if() do |x|
         t = x.downcase.gsub(/[^a-z']/, '')
         t.length < @min_length || @stopwords.include?(t)
-      end.join(' ')
+      end
+      if max_words > 0
+        text_words = text_words.take(max_words)
+      end
+      text = text_words.join(' ')
     rescue ArgumentError
-      puts text.encode('UTF-16', :undef => :replace, :invalid => :replace, :replace => "??").encode('UTF-8')
-      throw
+      puts "Error stripping stopwords, leaving text unchanged"
+      text = text.encode('UTF-16', :undef => :replace, :invalid => :replace, :replace => "??").encode('UTF-8')
     end
   end
 
@@ -884,6 +888,12 @@ class Indexer < Jekyll::Generator
         unless (site.config['repo_name_whitelist'].length == 0 or site.config['repo_name_whitelist'].include?(repo_item['name'])) then next end
         if not site.config['repo_name_always'].include?(repo_item['name']) and \
           not @repo_names.has_key?(repo_item['name']) and site.config['max_repos'] > 0 and @repo_names.length > site.config['max_repos'] then next end
+
+        # repo names with redirects crash if the name has a dot
+        if repo_item['name'].include?('.') then
+          puts ("repo " + repo_item['name'] + " contains a period, skipping").red
+          next
+        end
 
         begin
           repo = Repo.new(
@@ -1141,7 +1151,7 @@ class Indexer < Jekyll::Generator
               readmes_text << get_text_from_html(readme['readme_rendered'])
             end
 
-            readme_filtered = self.strip_stopwords(readmes_text)
+            readme_filtered = self.strip_stopwords(readmes_text, site.config['readme_max_words'])
 
             index += 1
             core = ''

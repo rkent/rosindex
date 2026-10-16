@@ -384,6 +384,18 @@ layout: default
       tableColumns = tableColumns.concat([repoColumn, dateColumn]);
     }
 
+    // github columns don't need various fields
+    if (distro == "github") {
+      let new_columns = [];
+      let delete_fields = ["core", "released"];
+      for (let column of tableColumns) {
+        if (!delete_fields.includes(column["field"])) {
+          new_columns.push(column);
+        }
+      }
+      tableColumns = new_columns;
+    }
+
     const columnPrefs = getColumnPrefs();
     for (const column of tableColumns) {
       if (column.field in columnPrefs) {
@@ -409,7 +421,7 @@ layout: default
       tableOptions['groupHeader'] = (value, count, data, group) => {
         header = 
           `<span style='color:#d00;'>${data[0]['last_commit_time']}</span>` +
-          `<span style='margin-left:11px;'><a href="/r/${value}/#${distro}">${value}</span>`;
+          `<span style='margin-left:11px;'><a href="/r/${value}/#${distro}">${value}</a></span>`;
         return header;
       }
     }
