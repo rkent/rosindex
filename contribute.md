@@ -27,7 +27,7 @@ responsibility if you add your repository to `rosdistro`.
 If you would like you get your code indexed for documentation, click the
 button below.
 
-<a type="button" href="{{ "/contribute/add_repo" | prepend: site.baseurl }}" class="btn btn-success">Add a Repository to the Index</a>
+<a type="button" href="{{ "/contribute/add_repo/" | prepend: site.baseurl }}" class="btn btn-success">Add a Repository to the Index</a>
 
 ### Releasing Binary Packages
 
@@ -67,5 +67,5 @@ requests, and especially pull requests are welcome.
 
 <a href="https://github.com/ros-infrastructure/rosindex/issues/new" target="_blank" class="btn btn-success">Post an Issue</a>
 
-For more details on developing ROS Index, see [development]({{ "/about/development" | prepend: site.baseurl }}).
+For more details on developing ROS Index, see [development]({{ "/about/development/" | prepend: site.baseurl }}).
 

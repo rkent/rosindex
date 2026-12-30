@@ -1153,7 +1153,7 @@ class Indexer < Jekyll::Generator
             packages_index[distro] << {
               'id' => index,
               'baseurl' => site.config['baseurl'],
-              'url' => File.join('/p',package_name)+"#"+distro,
+              'url' => File.join('/p', package_name, '') + '#' + distro,
               'last_commit_time' => repo_snapshot.data['last_commit_time'],
               'tags' => (package_name.split('_')) * " ",
               'package' => package_name,
@@ -1201,7 +1201,7 @@ class Indexer < Jekyll::Generator
 
         system_deps_index_item = {
           'id' => system_deps_index.length,
-          'url' => File.join('/d', dep_name),
+          'url' => File.join('/d', dep_name, ''),
           'name' => dep_name,
           'description' => full_dep_data['description'] || '',
           'usage' => usage,

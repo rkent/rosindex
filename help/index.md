@@ -9,6 +9,6 @@ breadcrumbs: []
 
 Current help pages:
 
-- [**Package List**](/help/package_list) Package list and search. 
-- [**System Dependencies**](/help/system_dependencies) System Dependencies list.
-- [**Tutorial**](/help/tutorial) A brief introduction to package search with `ROS index`.
+- [**Package List**]({{ "/help/package_list/" | prepend: site.baseurl }}) Package list and search.
+- [**System Dependencies**]({{ "/help/system_dependencies/" | prepend: site.baseurl }}) System Dependencies list.
+- [**Tutorial**]({{ "/help/tutorial/" | prepend: site.baseurl }}) A brief introduction to package search with `ROS index`.

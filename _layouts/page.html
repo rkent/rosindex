@@ -8,7 +8,7 @@ layout: default
       <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="{{site.baseurl}}/">Home</a></li>
         {% for bc in page.breadcrumbs %}
-          <li class="breadcrumb-item"><a href="{{site.baseurl}}/{{bc}}">{{bc}}</a></li>
+          <li class="breadcrumb-item"><a href="{{site.baseurl}}/{{bc}}/">{{bc}}</a></li>
         {% endfor %}
         <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
       </ol>

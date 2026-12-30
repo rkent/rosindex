@@ -20,9 +20,9 @@ updated ROS repositories]({{ "/packages/page/1/time/" | prepend: site.baseurl }}
 
 For more information see:
 
-* [Design]({{ "/about/design" | prepend: site.baseurl }})
-* [Development]({{ "/about/development" | prepend: site.baseurl }})
-* [Tutorial]({{ "/about/tutorial" | prepend: site.baseurl }})
+* [Design]({{ "/about/design/" | prepend: site.baseurl }})
+* [Development]({{ "/about/development/" | prepend: site.baseurl }})
+* [Tutorial]({{ "/about/tutorial/" | prepend: site.baseurl }})
 
 See [rosindex on GitHub](https://github.com/ros-infrastructure/rosindex) for active development.
 

@@ -194,4 +194,4 @@ For details on controlling which parts of the build process are run, see
 
 ### ROS Index Metadata
 
-See [ROS Index Metadata]({{ "/contribute/metadata" | prepend: site.baseurl }}) for more details.
+See [ROS Index Metadata]({{ "/contribute/metadata/" | prepend: site.baseurl }}) for more details.
