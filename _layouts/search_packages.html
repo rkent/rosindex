@@ -386,7 +386,7 @@ layout: default
       { title:"Version", field:"version", width:80},
       { title:"License", field:"license", width:100,
         headerTooltip:"estimated SPDX license identifier, hover on the cell to see actual package license declaration.",
-        tooltip:(e, cell) => cell.getRow().getData().license_raw || cell.getValue()},
+        tooltip:(e, cell) => escapeHtml(cell.getRow().getData().license_raw || cell.getValue())},
       { title:"score", field:"score", width:60, sorter:"number", visible:false},
     ];
 
@@ -418,7 +418,7 @@ layout: default
     }
 
     tableOptions = {
-      columnDefaults:{ tooltip:true },
+      columnDefaults:{ tooltip:escapedTooltip },
       maxHeight:"100%",
       data:data, //assign data to table
       layout:"fitColumns", //fit columns to width of table (optional)
@@ -433,10 +433,11 @@ layout: default
       tableOptions['groupStartOpen'] = true;
       tableOptions['groupToggleElement'] = false;  // Always show packages.
       tableOptions['groupHeader'] = (value, count, data, group) => {
+        const description = escapeHtml(data[0]['repo_description']);
         header = 
           `<span style='color:#d00;'>${data[0]['last_commit_time']}</span>` +
           `<span style='margin-left:11px;'><a href="/r/${value}/#${distro}">${value}</a></span>` +
-          `<span style='margin-left:11px;' title='${data[0]['repo_description']}'>${data[0]['repo_description']}</span>`;
+          `<span style='margin-left:11px;' title='${description}'>${description}</span>`;
         return header;
       }
     }

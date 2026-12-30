@@ -13,7 +13,7 @@ function populateContributeLists(list, response) {
       var html = '<table class="table table-sm table-striped"><tbody>';
       for (const item of items) {
         html += '<tr><td><a href="' + item['html_url'] + '">#';
-        html += item['number'] + '</td><td>' + item['title'] + '</a></td></tr>';
+        html += item['number'] + '</td><td>' + escapeHtml(item['title']) + '</a></td></tr>';
       }
       html += '</tbody>';
       $('.contribute-lists-'+list).each(function() {

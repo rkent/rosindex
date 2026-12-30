@@ -279,7 +279,7 @@ no_scroll: true
     ];
 
     const table = new Tabulator("#contribute-table", {
-      columnDefaults:{ tooltip:true },
+      columnDefaults:{ tooltip:escapedTooltip },
       maxHeight:"100%",
       data:data, //assign data to table
       layout:"fitColumns", //fit columns to width of table (optional)

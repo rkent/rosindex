@@ -201,7 +201,7 @@ no_scroll: true
     {% endfor %}
 
     const table = new Tabulator("#dependencies-table", {
-      columnDefaults:{ tooltip:true },
+      columnDefaults:{ tooltip:escapedTooltip },
       maxHeight:"100%",
       data:data, //assign data to table
       layout:"fitColumns", //fit columns to width of table (optional)
