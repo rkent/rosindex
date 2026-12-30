@@ -370,7 +370,7 @@ repositories:
       type: git
       url: https://github.com/tudelft/bee-nav.git
       version: main
-  behaviortree.ros2:
+  behaviortree_ros2:
     doc:
       type: git
       url: https://github.com/behaviortree/behaviortree.ros2.git
@@ -1095,7 +1095,7 @@ repositories:
       type: git
       url: https://github.com/open-rmf/free_fleet.git
       version: main
-  freecad.cross:
+  freecad_cross:
     doc:
       type: git
       url: https://github.com/galou/freecad.cross.git
@@ -1420,7 +1420,7 @@ repositories:
       type: git
       url: https://github.com/liujinbo1027/hero_2026_sentry_nav.git
       version: main
-  hesailidar_ros_2.0:
+  hesailidar_ros_2_0:
     doc:
       type: git
       url: https://github.com/hesaitechnology/hesailidar_ros_2.0.git

@@ -3,7 +3,7 @@ max_repos: 10
 max_rosdeps: 300
 
 # always scrape the repo containing ros_base (needed for search fields)
-repo_name_always: ['variants', 'metapackages', 'geometry2', 'allan_ros2']
+repo_name_always: ['variants', 'metapackages', 'geometry2', 'isaac_ros_visual_slam']
 
 # If true, this begins with an existing db
 use_db_cache: false
